@@ -1,0 +1,4 @@
+# The solution uses only the Python standard library (Python 3.10+).
+# External programs (not pip packages):
+#   - Ollama  (https://ollama.com)  serving the vision model  qwen3-vl:4b-instruct
+#   - FFmpeg / ffprobe  (Windows: winget install Gyan.FFmpeg)
