@@ -1,0 +1,27 @@
+{
+  "_about": "Fixed on 2026-12-13 BEFORE any real model result existed, so the bar cannot be tuned to the outcome. 'blocking' criteria stop the scored run. 'capability' criteria switch one optional model use off (the rule-based fallback is used instead) but do not block.",
+  "blocking": {
+    "real_model": {"rule": "results come from the Ollama client with a named model and server version (no mock)"},
+    "clearance_wrong_yes_max": {"value": 0, "why": "a false 'yes' would fund an ad that breaks a signed creative rule"},
+    "clearance_accuracy_min": {"value": 0.70, "why": "at most ~2 of 7 checks wrong or unknown per repeat; unknown is safe (not funded) but costs allocations"},
+    "clearance_json_ok_min": {"value": 1.0, "why": "clearance replies must always be machine-readable"},
+    "clearance_determinism_min": {"value": 0.85, "why": "repeated calls at temperature 0 should give the same verdict"},
+    "clearance_p90_seconds_max": {"value": 240, "why": "longer per check makes the mandatory tier impractical tonight"},
+    "overall_json_ok_min": {"value": 0.95, "why": "every reply that fails to parse is a wasted call"}
+  },
+  "capability": {
+    "creative_analysis": {
+      "facts_found_min": 0.70,
+      "hallucinations_max": 1,
+      "frame_timestamp_hits_min": 0.66,
+      "json_ok_min": 0.95,
+      "if_failed": "creative recommendation tier off (--recommend comparisons_tests); rule-based creative notes used"
+    },
+    "interpretation": {
+      "fields_correct_min": 0.70,
+      "json_ok_min": 1.0,
+      "if_failed": "model cross-check of complex requests off (--no-interpret-model); rule reader only"
+    }
+  },
+  "informational": ["GPU-resident share of the model (size_vram)", "memory use", "generation tokens/s"]
+}
