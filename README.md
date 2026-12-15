@@ -59,7 +59,7 @@ The project requires Python 3.10 or later and the hackathon dataset.
 With the original dataset available in a sibling `dataset` folder, run the rule-based version from the parent directory:
 
 ```bash
-python code/main.py --no-model --requests scored --output output.csv
+python main.py --no-model --requests scored --output output.csv
 ```
 
 The original hackathon dataset is not included in this repository.
